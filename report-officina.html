@@ -925,6 +925,12 @@ body{font-family:'ECM Open Sans',Arial,sans-serif}
 .steps-bar{border-top:3px solid var(--ecm-ral7021)}
 @media(max-width:700px){.form-card-title{font-size:18px;min-height:56px}.giorno-grid .fg{padding:10px}.giorno-grid .fg input{padding:10px;font-size:17px}.giorno-grid .fg label{font-size:12px}}
 </style>
+<style>
+.day-work-schedule h3{font-size:17px;font-weight:600}
+.giorno-grid .fg .lunch-choice{display:flex;align-items:center;gap:10px;min-height:54px;margin:0;font-size:16px;text-transform:none;cursor:pointer}
+.giorno-grid .fg .lunch-choice input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--samp-orange)}
+.lunch-choice input:checked~.lunch-no,.lunch-choice input:not(:checked)~.lunch-yes{display:none}
+</style>
 </head>
 <body class="auth-locked">
 
@@ -1213,7 +1219,7 @@ body{font-family:'ECM Open Sans',Arial,sans-serif}
     <div class="form-card">
       <div class="form-card-title"><div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>Giornate, tecnici e attività</div>
       <datalist id="tecniciSuggeriti"></datalist>
-      <p class="hours-policy">Orario ordinario: 08:00–17:00. La guida prima delle 08:00 e dopo le 17:00 è indicata come ore di guida fuori orario di lavoro; il lavoro svolto fuori dalla stessa fascia è indicato come straordinario. Sono quote già comprese nelle rispettive ore totali. Il lavoro mantiene la pausa 12:00–13:00; la guida non prevede detrazioni per la pausa.</p>
+      <p class="hours-policy">L’orario standard è 08:00–17:00 con pausa pranzo dalle 12:00 alle 13:00. Il lavoro prima delle 08:00, dopo le 17:00 e durante la pausa pranzo è conteggiato come straordinario. Le ore di guida fuori orario sono conteggiate separatamente.</p>
       <div id="giorniTempi" style="display:flex;flex-direction:column;gap:14px;margin:12px 0;"></div>
       <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
         <button type="button" onclick="addGiorno()" class="btn-add-row">&#xff0b; Aggiungi Giorno</button>
@@ -1320,6 +1326,10 @@ Object.assign(I18N.en,{"Dati ordine e cliente": "Order and customer details", "D
 Object.assign(I18N.fr,{"Dati ordine e cliente": "Commande et client", "Dati macchina": "Données machine", "Dati intervento": "Détails de l’intervention", "Documentazione fotografica": "Documentation photographique", "Foto prima dell'intervento": "Photos avant intervention", "Componente difettoso": "Composant défectueux", "Foto dopo l'intervento": "Photos après intervention", "Ricambi utilizzati": "Pièces utilisées", "Codice ricambio": "Référence pièce", "Descrizione": "Description", "Riepilogo rapporto": "Récapitulatif du rapport", "Percorso cantiere": "Itinéraire du chantier", "Firme": "Signatures", "Firma del tecnico": "Signature du technicien", "Firma del cliente": "Signature du client", "Orari della giornata": "Horaires de la journée", "Andata": "Trajet aller", "Lavoro": "Travail", "Rientro": "Trajet retour", "Fuori orario": "Hors horaires de travail", "Straordinario": "Heures supplémentaires", "Durata": "Durée", "Data": "Date", "Giorno": "Jour", "Orario non indicato": "Horaire non renseigné", "Clicca su una foto per aprire l'originale allegato.": "Cliquez sur une photo pour ouvrir l’original joint.", "Capitale sociale i.v.": "Capital social entièrement libéré", "Direzione e coordinamento ex art. 2497 c.c. CNH Industrial N.V.": "Direction et coordination conformément à l’art. 2497 du Code civil italien : CNH Industrial N.V.", "Pagina": "Page", "Ordine": "Commande", "Data intervento": "Date d’intervention"});
 Object.assign(I18N.de,{"Dati ordine e cliente": "Auftrags- und Kundendaten", "Dati macchina": "Maschinendaten", "Dati intervento": "Servicedetails", "Documentazione fotografica": "Fotodokumentation", "Foto prima dell'intervento": "Fotos vor dem Eingriff", "Componente difettoso": "Defektes Bauteil", "Foto dopo l'intervento": "Fotos nach dem Eingriff", "Ricambi utilizzati": "Verwendete Ersatzteile", "Codice ricambio": "Teilenummer", "Descrizione": "Beschreibung", "Riepilogo rapporto": "Berichtsübersicht", "Percorso cantiere": "Baustellenroute", "Firme": "Unterschriften", "Firma del tecnico": "Unterschrift des Technikers", "Firma del cliente": "Unterschrift des Kunden", "Orari della giornata": "Tageszeiten", "Andata": "Hinfahrt", "Lavoro": "Arbeit", "Rientro": "Rückfahrt", "Fuori orario": "Außerhalb der Arbeitszeit", "Straordinario": "Überstunden", "Durata": "Dauer", "Data": "Datum", "Giorno": "Tag", "Orario non indicato": "Zeit nicht angegeben", "Clicca su una foto per aprire l'originale allegato.": "Ein Foto anklicken, um das angehängte Original zu öffnen.", "Capitale sociale i.v.": "Vollständig eingezahltes Stammkapital", "Direzione e coordinamento ex art. 2497 c.c. CNH Industrial N.V.": "Leitung und Koordinierung gemäß Art. 2497 des italienischen Zivilgesetzbuchs: CNH Industrial N.V.", "Pagina": "Seite", "Ordine": "Auftrag", "Data intervento": "Einsatzdatum"});
 Object.assign(I18N.es,{"Dati ordine e cliente": "Datos de pedido y cliente", "Dati macchina": "Datos de la máquina", "Dati intervento": "Detalles de la intervención", "Documentazione fotografica": "Documentación fotográfica", "Foto prima dell'intervento": "Fotos antes de la intervención", "Componente difettoso": "Componente defectuoso", "Foto dopo l'intervento": "Fotos después de la intervención", "Ricambi utilizzati": "Repuestos utilizados", "Codice ricambio": "Referencia del repuesto", "Descrizione": "Descripción", "Riepilogo rapporto": "Resumen del informe", "Percorso cantiere": "Ruta de la obra", "Firme": "Firmas", "Firma del tecnico": "Firma del técnico", "Firma del cliente": "Firma del cliente", "Orari della giornata": "Horario de la jornada", "Andata": "Trayecto de ida", "Lavoro": "Trabajo", "Rientro": "Trayecto de vuelta", "Fuori orario": "Fuera del horario laboral", "Straordinario": "Horas extra", "Durata": "Duración", "Data": "Fecha", "Giorno": "Día", "Orario non indicato": "Horario no indicado", "Clicca su una foto per aprire l'originale allegato.": "Haz clic en una foto para abrir el original adjunto.", "Capitale sociale i.v.": "Capital social íntegramente desembolsado", "Direzione e coordinamento ex art. 2497 c.c. CNH Industrial N.V.": "Dirección y coordinación conforme al art. 2497 del Código Civil italiano: CNH Industrial N.V.", "Pagina": "Página", "Ordine": "Pedido", "Data intervento": "Fecha de intervención"});
+Object.assign(I18N.en,{"Pausa pranzo": "Lunch break", "Orari e chilometri di viaggio": "Travel times and distances", "Orari di lavoro": "Working hours", "Sì": "Yes", "No": "No", "L’orario standard è 08:00–17:00 con pausa pranzo dalle 12:00 alle 13:00. Il lavoro prima delle 08:00, dopo le 17:00 e durante la pausa pranzo è conteggiato come straordinario. Le ore di guida fuori orario sono conteggiate separatamente.": "Standard hours are 08:00–17:00 with lunch from 12:00 to 13:00. Work before 08:00, after 17:00 or during lunch counts as overtime. Driving outside working hours is recorded separately."});
+Object.assign(I18N.fr,{"Pausa pranzo": "Pause déjeuner", "Orari e chilometri di viaggio": "Horaires et distances des trajets", "Orari di lavoro": "Horaires de travail", "Sì": "Oui", "No": "Non", "L’orario standard è 08:00–17:00 con pausa pranzo dalle 12:00 alle 13:00. Il lavoro prima delle 08:00, dopo le 17:00 e durante la pausa pranzo è conteggiato come straordinario. Le ore di guida fuori orario sono conteggiate separatamente.": "L’horaire standard est de 08:00 à 17:00 avec une pause de 12:00 à 13:00. Le travail effectué avant 08:00, après 17:00 ou pendant la pause compte en heures supplémentaires. La conduite hors horaires est comptabilisée séparément."});
+Object.assign(I18N.de,{"Pausa pranzo": "Mittagspause", "Orari e chilometri di viaggio": "Fahrtzeiten und Entfernungen", "Orari di lavoro": "Arbeitszeiten", "Sì": "Ja", "No": "Nein", "L’orario standard è 08:00–17:00 con pausa pranzo dalle 12:00 alle 13:00. Il lavoro prima delle 08:00, dopo le 17:00 e durante la pausa pranzo è conteggiato come straordinario. Le ore di guida fuori orario sono conteggiate separatamente.": "Die Regelarbeitszeit ist 08:00–17:00 Uhr mit Mittagspause von 12:00 bis 13:00 Uhr. Arbeit vor 08:00 Uhr, nach 17:00 Uhr und während der Mittagspause zählt als Überstunden. Fahrzeiten außerhalb der Regelarbeitszeit werden separat erfasst."});
+Object.assign(I18N.es,{"Pausa pranzo": "Pausa para comer", "Orari e chilometri di viaggio": "Horarios y distancias de viaje", "Orari di lavoro": "Horario de trabajo", "Sì": "Sí", "No": "No", "L’orario standard è 08:00–17:00 con pausa pranzo dalle 12:00 alle 13:00. Il lavoro prima delle 08:00, dopo le 17:00 e durante la pausa pranzo è conteggiato come straordinario. Le ore di guida fuori orario sono conteggiate separatamente.": "El horario habitual es de 08:00 a 17:00, con una pausa de 12:00 a 13:00. El trabajo antes de las 08:00, después de las 17:00 o durante la pausa se cuenta como horas extra. La conducción fuera de horario se contabiliza por separado."});
 function tr(key){
   if(key===undefined||key===null)return '';
   const original=String(key),k=REPORT_LABEL_ALIASES[original]||original;
@@ -3043,14 +3053,17 @@ function dailyOverlap(interval,start,end){
 }
 function scheduleHours(g){
   var work=timeInterval(g.ini,g.fin),outward=timeInterval(g.par,g.arr),returnTrip=timeInterval(g.pri,g.rie);
-  var workMinutes=work?work.end-work.start:0,pause=dailyOverlap(work,720,780);
-  var ordinary=dailyOverlap(work,480,1020)-pause;
+  var workMinutes=work?work.end-work.start:0;
+  var lunchMinutes=dailyOverlap(work,720,780);
+  var pause=g.pausaPranzo===false?0:lunchMinutes;
+  var ordinary=dailyOverlap(work,480,1020)-lunchMinutes;
   var travelMinutes=0,outsideMinutes=0;
   [outward,returnTrip].forEach(function(interval){if(!interval)return;var minutes=interval.end-interval.start;travelMinutes+=minutes;outsideMinutes+=minutes-dailyOverlap(interval,480,1020);});
   return {ore:roundHours((workMinutes-pause)/60),guida:roundHours(travelMinutes/60),straordinario:roundHours((workMinutes-pause-ordinary)/60),guidaFuoriOrario:roundHours(outsideMinutes/60),pause:pause};
 }
+function dayLunchTaken(i){return document.getElementById('g'+i+'_pausaPranzo').checked;}
 function syncDayBreakdown(i){
-  var g={};['ini','fin','par','arr','pri','rie'].forEach(function(key){g[key]=dayValue(i,key);});
+  var g={pausaPranzo:dayLunchTaken(i)};['ini','fin','par','arr','pri','rie'].forEach(function(key){g[key]=dayValue(i,key);});
   var hours=scheduleHours(g);
   ['straordinario','guidaFuoriOrario'].forEach(function(key){var field=document.getElementById('g'+i+'_'+key);if(field)field.value=hours[key];});
   document.querySelectorAll('#g'+i+'_tecnici .day-technician-row').forEach(function(row){
@@ -3085,21 +3098,23 @@ function addGiorno(data,afterId){
     '<div class="day-head-actions"><button type="button" class="quick-chip day-duplicate" onclick="duplicateGiorno('+i+')">Duplica giorno</button><button type="button" class="giorno-del" aria-label="Rimuovi giornata" onclick="delGiorno('+i+')">✕</button></div></div>'+
     '<div class="day-work-fields"><div class="form-group"><label for="g'+i+'_attivita">Lavori svolti nella giornata</label><textarea id="g'+i+'_attivita" rows="3" placeholder="Descrivi le attività effettivamente svolte in questa giornata..."></textarea></div>'+
     '<div class="form-group"><label for="g'+i+'_note">Note della giornata</label><textarea id="g'+i+'_note" rows="2" placeholder="Osservazioni o indicazioni da riportare al cliente..."></textarea></div></div>'+
-    '<details class="day-schedule"><summary>Orari e chilometri della giornata</summary><div class="giorno-grid">'+
-    inp('par','time','Ora Partenza','calcGuida('+i+')')+inp('arr','time','Arrivo Cantiere','calcGuida('+i+')')+inp('kma','number','Km Andata','aggTot()')+
+    '<section class="day-schedule day-work-schedule"><h3>Orari di lavoro</h3><div class="giorno-grid">'+
     inp('ini','time','Inizio Lavoro','calcH('+i+')')+inp('fin','time','Fine Lavoro','calcH('+i+')')+
+    '<div class="fg"><label for="g'+i+'_pausaPranzo">Pausa pranzo</label><label class="lunch-choice"><input type="checkbox" id="g'+i+'_pausaPranzo" aria-label="Pausa pranzo" checked onchange="calcH('+i+')"><span class="lunch-yes">Sì</span><span class="lunch-no">No</span></label></div>'+
     '<div class="fg"><label for="g'+i+'_ore">Durata lavoro <span class="ore-badge" id="g'+i+'_ob" style="display:none"></span></label><input type="number" id="g'+i+'_ore" step="0.01" min="0" placeholder="0" oninput="syncDayHours('+i+')"></div>'+
+    inp('straordinario','number','Di cui straordinario','',true)+
+    '</div></section><details class="day-schedule"><summary>Orari e chilometri di viaggio</summary><div class="giorno-grid">'+
+    inp('par','time','Ora Partenza','calcGuida('+i+')')+inp('arr','time','Arrivo Cantiere','calcGuida('+i+')')+inp('kma','number','Km Andata','aggTot()')+
     inp('pri','time','Part. Rientro','calcGuida('+i+')')+inp('rie','time','Ora Rientro','calcGuida('+i+')')+inp('kmr','number','Km Ritorno','aggTot()')+
     inp('guida','number','Durata viaggio','syncDayHours('+i+')',true)+
-    inp('straordinario','number','Di cui straordinario','',true)+
-    inp('guidaFuoriOrario','number','Di cui ore di guida fuori orario di lavoro','',true)+'</div>'+
-    '<p class="day-technician-help">Compila partenza e arrivo di ogni tratta per calcolare la guida fuori orario. Gli orari di inizio e fine lavoro determinano lo straordinario.</p></details>'+
+    inp('guidaFuoriOrario','number','Di cui ore di guida fuori orario di lavoro','',true)+'</div></details>'+
     '<div class="day-staff-head"><strong>Tecnici e ore</strong><button type="button" class="quick-chip" onclick="addDayTecnico('+i+')">＋ Aggiungi tecnico</button></div>'+
     '<p class="day-technician-help">Gli orari della giornata precompilano le ore di ogni tecnico. Puoi modificarle singolarmente.</p>'+
     '<p class="day-technician-help">Le voci «di cui» sono già comprese nei totali e possono essere corrette per ogni tecnico. Il pulsante ↻ ripristina i valori calcolati dagli orari.</p>'+
     '<div class="day-technicians" id="g'+i+'_tecnici"></div><div class="day-totals" id="g'+i+'_totali" aria-live="polite"></div>';
   var parent=document.getElementById('giorniTempi'),after=document.getElementById('gc_'+afterId);
   if(after&&after.parentElement===parent)after.after(card);else parent.appendChild(card);
+  document.getElementById('g'+i+'_pausaPranzo').checked=!data||data.pausaPranzo!==false;
   if(data)['attivita','note','par','arr','kma','ini','fin','ore','pri','rie','kmr','guida'].forEach(function(key){
     if(data[key]!==undefined&&data[key]!==null)document.getElementById('g'+i+'_'+key).value=data[key];
   });
@@ -3146,7 +3161,7 @@ function syncDayHours(i){
 function duplicateGiorno(i){
   var source=getGiorni().find(function(g){return g.id===String(i);});if(!source)return;
   var copy={data:nextDate(source.data),attivita:'',note:'',kma:'',kmr:'',tecnici:source.tecnici.map(function(t){return Object.assign({},t);})};
-  ['par','arr','ini','fin','ore','pri','rie','guida'].forEach(function(k){copy[k]=source[k];});
+  ['par','arr','ini','fin','ore','pri','rie','guida','pausaPranzo'].forEach(function(k){copy[k]=source[k];});
   var id=addGiorno(copy,i);document.getElementById('gc_'+id).scrollIntoView({behavior:'smooth',block:'start'});
 }
 function delGiorno(i){var el=document.getElementById('gc_'+i);if(!el)return;el.remove();renumberDays();refreshTecniciSuggeriti();aggTot();reportChanged();}
@@ -3160,13 +3175,13 @@ function calcGuida(i){
 function calcH(i){
   var a=dayValue(i,'ini'),b=dayValue(i,'fin'),out=document.getElementById('g'+i+'_ore'),badge=document.getElementById('g'+i+'_ob');
   if(!a||!b){if(out)out.value='';if(badge)badge.style.display='none';syncDayHours(i);return;}
-  var hours=scheduleHours({ini:a,fin:b});if(out)out.value=String(hours.ore);
+  var hours=scheduleHours({ini:a,fin:b,pausaPranzo:dayLunchTaken(i)});if(out)out.value=String(hours.ore);
   if(badge){badge.textContent=formatHours(hours.ore)+' h'+(hours.pause?' (-'+tr('pausa')+')':'');badge.style.display='inline-block';}
   syncDayHours(i);
 }
 function getGiorni(){
   return Array.from(document.querySelectorAll('.giorno-card')).map(function(card){
-    var id=card.id.replace('gc_',''),g={id:id};
+    var id=card.id.replace('gc_',''),g={id:id,pausaPranzo:dayLunchTaken(id)};
     ['data','attivita','note','par','arr','kma','ini','fin','ore','pri','rie','kmr','guida','straordinario','guidaFuoriOrario'].forEach(function(key){g[key]=dayValue(id,key);});
     g.tecnici=Array.from(card.querySelectorAll('.day-technician-row')).map(function(row){
       var tech={nome:row.querySelector('.day-tech-name').value.trim()};
@@ -3193,6 +3208,7 @@ function aggTot(){
 function dayActivityText(g){
   var rows=[];if(g.attivita.trim())rows.push(g.attivita.trim());if(g.note.trim())rows.push(tr('Note della giornata')+': '+g.note.trim());
   if(g.ini||g.fin)rows.push(tr('Orario lavoro')+': '+(g.ini||'–')+' – '+(g.fin||'–'));
+  if(g.ini&&g.fin&&dailyOverlap(timeInterval(g.ini,g.fin),720,780)>0)rows.push(tr('Pausa pranzo')+': '+tr(g.pausaPranzo===false?'No':'Sì'));
   if(g.par||g.arr)rows.push(tr('Viaggio andata')+': '+(g.par||'–')+' – '+(g.arr||'–'));
   if(g.pri||g.rie)rows.push(tr('Viaggio ritorno')+': '+(g.pri||'–')+' – '+(g.rie||'–'));
   if(g.kma||g.kmr)rows.push(tr('Km A/R')+': '+(g.kma||'0')+' / '+(g.kmr||'0'));
@@ -3478,7 +3494,7 @@ function getTecnici() {
     var cards=Array.from((root||document).querySelectorAll('.giorno-card'));
     if(root&&root.matches&&root.matches('.giorno-card'))cards.unshift(root);
     cards.forEach(function(card){
-      var schedule=card.querySelector('.day-schedule');if(!schedule||card.querySelector('.day-quick'))return;
+      var schedule=card.querySelector('.day-work-schedule');if(!schedule||card.querySelector('.day-quick'))return;
       var id=card.id.replace('gc_','');var b=quickButton('08:00–17:00',function(){
         document.getElementById('g'+id+'_ini').value='08:00';document.getElementById('g'+id+'_fin').value='17:00';calcH(id);scheduleSave();
       });b.classList.add('day-quick');schedule.insertBefore(b,schedule.querySelector('.giorno-grid'));
